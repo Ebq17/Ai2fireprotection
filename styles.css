@@ -437,8 +437,8 @@
     .footer-nav { display: flex; gap: 18px; flex-wrap: wrap; }
     .footer-nav a { color: var(--text-mute); font-size: 17.5px; }
     .footer-nav a:hover { color: var(--text); }
-    .photo-credits { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14.8px; line-height: 1.6; color: var(--text-mute); opacity: 0.75; }
-    .site-credit { margin-top: 12px; font-size: 14.8px; line-height: 1.6; color: var(--text-mute); opacity: 0.75; }
+    .photo-credits { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14.8px; line-height: 1.6; color: var(--text-mute); }
+    .site-credit { margin-top: 12px; font-size: 14.8px; line-height: 1.6; color: var(--text-mute); }
 
     /* ---------- sticky mobile cta ---------- */
     .sticky-cta { display: none; }
@@ -556,3 +556,5 @@
       .faq-item summary { padding: 20px 2px; }
       .faq-item p { padding: 0 2px 22px; font-size: 18px; }
     }
+
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }

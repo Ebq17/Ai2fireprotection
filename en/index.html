@@ -28,7 +28,7 @@
   <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
   <link rel="preload" href="../fonts/oswald-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../images/hero-sprinkler.webp" as="image" fetchpriority="high">
+  <link rel="preload" as="image" href="../images/hero-sprinkler.webp" imagesrcset="../images/hero-sprinkler-800.webp 800w, ../images/hero-sprinkler.webp 1400w" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="../styles.css">
   <script type="application/ld+json">
 {
@@ -246,7 +246,7 @@
   <header class="nav">
     <div class="container nav-inner">
       <a class="brand" href="#top">
-        <img class="brand-mark" src="../images/logo.png" alt="Ai2fireprotection Logo">
+        <img class="brand-mark" src="../images/logo.webp" alt="Ai2fireprotection Logo" width="48" height="48">
         <span class="brand-word">Ai<b>2</b>FireProtection</span>
       </a>
       <input type="checkbox" id="nav-toggle" class="nav-toggle-input">
@@ -261,7 +261,7 @@
         </div>
         <a href="#contact" class="btn btn-accent btn-sm">Request Consultation →</a>
       </nav>
-      <label for="nav-toggle" class="nav-toggle-btn" aria-label="Open menu">
+      <label for="nav-toggle" class="nav-toggle-btn"><span class="sr-only">Open menu</span>
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </label>
     </div>
@@ -269,7 +269,7 @@
 
   <!-- HERO -->
   <section class="hero dark-band">
-    <div class="hero-photo"><img src="../images/hero-sprinkler.webp" alt="" loading="eager" fetchpriority="high" decoding="async" width="1400" height="1400"></div>
+    <div class="hero-photo"><img src="../images/hero-sprinkler.webp" srcset="../images/hero-sprinkler-800.webp 800w, ../images/hero-sprinkler.webp 1400w" sizes="100vw" alt="" loading="eager" fetchpriority="high" decoding="async" width="1400" height="1400"></div>
     <div class="scanline"></div>
     <div class="skyline" aria-hidden="true">
       <i style="width:8%;height:38%;"></i><i style="width:6%;height:62%;"></i><i style="width:9%;height:48%;"></i>
