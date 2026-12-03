@@ -53,7 +53,9 @@ Spamschutz über ein unsichtbares Honeypot-Feld; ohne Einwilligung oder mit ung�
 ### Einrichtung (einmalig)
 
 1. **Brevo:** *Absender, Domains & dedizierte IPs → Absender* → `ai2fireprotection@gmail.com` als Absender hinzufügen und per Bestätigungsmail verifizieren.
-2. **Brevo:** *SMTP & API → API-Schlüssel* → neuen Schlüssel erzeugen (nur einmal sichtbar, sicher aufbewahren, niemals ins Repo).
+2. **Brevo:** *SMTP & API → API-Schlüssel* → neuen Schlüssel erzeugen: Zugriff „Eingeschränkt“, Transaktions-E-Mails „Alle“, Konto „Lesen“, kein Ablaufdatum (nur einmal sichtbar, sicher aufbewahren, niemals ins Repo).
+   Ohne Nutzung verfällt der Schlüssel nach 90 Tagen; `netlify/functions/brevo-keepalive.mjs` nutzt ihn deshalb einmal pro Woche.
+   In Brevo die Sperre „nicht autorisierte IP-Adressen“ für API-Schlüssel **nicht** aktivieren – Netlify verschickt von wechselnden IP-Adressen.
 3. **Netlify:** *Project configuration → Environment variables* →
    - `BREVO_API_KEY` = der Schlüssel aus Schritt 2 (Pflicht)
    - `BREVO_LIST_ID` = Listen-ID aus Brevo (optional, nur wenn Kontakte gespeichert werden sollen)
