@@ -31,7 +31,7 @@
       --line-strong: rgba(23, 17, 12, 0.15);
       --text: #17130f;
       --text-dim: #4c4139;
-      --text-mute: #8b8074;
+      --text-mute: #6e6358;
       --accent-2: color-mix(in oklch, var(--accent), black 30%);
       --accent-soft: color-mix(in oklch, var(--accent), transparent 82%);
       --accent-soft-2: color-mix(in oklch, var(--accent), transparent 65%);
@@ -437,8 +437,8 @@
     .footer-nav { display: flex; gap: 18px; flex-wrap: wrap; }
     .footer-nav a { color: var(--text-mute); font-size: 17.5px; }
     .footer-nav a:hover { color: var(--text); }
-    .photo-credits { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14.8px; line-height: 1.6; color: var(--text-mute); opacity: 0.75; }
-    .site-credit { margin-top: 12px; font-size: 14.8px; color: var(--text-mute); opacity: 0.75; }
+    .photo-credits { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14.8px; line-height: 1.6; color: var(--text-mute); }
+    .site-credit { margin-top: 12px; font-size: 14.8px; color: var(--text-mute); }
     .site-credit a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
     .site-credit a:hover { color: var(--text); }
 
@@ -542,3 +542,7 @@
 a:focus-visible, button:focus-visible, summary:focus-visible, label:focus-visible { outline: 3px solid var(--accent, #c8102e); outline-offset: 3px; }
 .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent, #c8102e) 35%, transparent); }
 .nav-toggle-input:focus-visible + .nav-toggle-btn, .nav-toggle-input:focus-visible ~ .nav-toggle-btn { outline: 3px solid var(--accent, #c8102e); outline-offset: 3px; }
+/* Kontrast: Akzent-Text auf hellem Grund dunkler (WCAG AA) */
+.eyebrow { color: #b33a0f; }
+.dark-band .eyebrow { color: var(--accent); }
+.prose a { color: #b33a0f; }
