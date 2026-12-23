@@ -537,3 +537,8 @@
     .field-error.is-visible { display: block; }
     .field-ok { display: none; margin-top: 16px; font-size: 18.1px; color: var(--text); }
     .field-ok.is-visible { display: block; }
+
+/* Sichtbarer Tastatur-Fokus (Barrierefreiheit) */
+a:focus-visible, button:focus-visible, summary:focus-visible, label:focus-visible { outline: 3px solid var(--accent, #c8102e); outline-offset: 3px; }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent, #c8102e) 35%, transparent); }
+.nav-toggle-input:focus-visible + .nav-toggle-btn, .nav-toggle-input:focus-visible ~ .nav-toggle-btn { outline: 3px solid var(--accent, #c8102e); outline-offset: 3px; }
