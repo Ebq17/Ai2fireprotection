@@ -448,7 +448,8 @@
         </div>
       </div>
 
-      <form class="form reveal" id="contact-form" novalidate>
+      <form class="form reveal" id="contact-form" name="kontakt" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="kontakt"><p hidden><label>Nicht ausfüllen: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <div class="form-grid">
           <div class="field"><label for="f-name">Name *</label><input id="f-name" name="name" type="text" placeholder="Ihr Name" required autocomplete="name"></div>
           <div class="field"><label for="f-company">Unternehmen</label><input id="f-company" name="company" type="text" placeholder="Unternehmen (optional)" autocomplete="organization"></div>
@@ -468,13 +469,13 @@
           <div class="field full"><label for="f-message">Nachricht *</label><textarea id="f-message" name="message" placeholder="Beschreiben Sie kurz Ihr Anliegen" required></textarea></div>
         </div>
         <div class="field-check">
-          <input type="checkbox" id="f-consent" required>
+          <input type="checkbox" id="f-consent" name="einverstanden" value="ja" required>
           <label for="f-consent">Ich habe die <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und bin damit einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage genutzt werden. *</label>
         </div>
         <p class="field-error" id="form-error">Bitte füllen Sie alle Pflichtfelder aus und bestätigen Sie die Datenschutzerklärung.</p>
         <button type="submit" class="btn btn-accent btn-block">Anfrage senden →</button>
-        <p class="field-ok" id="form-ok">Ihr E-Mail-Programm öffnet sich mit einer vorausgefüllten Nachricht. Falls nicht, schreiben Sie uns gerne direkt an <a href="mailto:ai2fireprotection@gmail.com">ai2fireprotection@gmail.com</a>.</p>
-        <p class="form-note">* Pflichtfeld. Der Versand öffnet Ihr E-Mail-Programm mit einer vorausgefüllten Nachricht an ai2fireprotection@gmail.com — es werden keine Daten an einen Server übertragen.</p>
+        <p class="field-ok" id="form-ok" role="status">Danke! Ihre Anfrage ist angekommen. Wir melden uns so schnell wie möglich bei Ihnen.</p>
+        <p class="form-note">* Pflichtfeld. Ihre Angaben werden über den Formulardienst unseres Hosters Netlify übermittelt. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
       </form>
     </div>
   </section>
@@ -562,10 +563,12 @@
   if (contactForm) {
     var formError = document.getElementById("form-error");
     var formOk = document.getElementById("form-ok");
+    var formErrorText = formError.textContent;
     contactForm.addEventListener("submit", function (e) {
       e.preventDefault();
       function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; }
 
+      formError.textContent = formErrorText;
       if (!contactForm.checkValidity()) {
         formError.classList.add("is-visible");
         formOk.classList.remove("is-visible");
@@ -573,18 +576,23 @@
       }
       formError.classList.remove("is-visible");
 
-      var bodyLines = [
-        "Name: " + val("f-name"),
-        "Unternehmen: " + val("f-company"),
-        "E-Mail: " + val("f-email"),
-        "Telefon: " + val("f-phone"),
-        "",
-        val("f-message")
-      ];
-      var subject = encodeURIComponent("Anfrage: " + (val("f-topic") || "Brandschutz"));
-      var body = encodeURIComponent(bodyLines.join("\n"));
-      window.location.href = "mailto:ai2fireprotection@gmail.com?subject=" + subject + "&body=" + body;
-      formOk.classList.add("is-visible");
+      var btn = contactForm.querySelector('button[type="submit"]');
+      var btnText = btn.textContent;
+      btn.disabled = true; btn.textContent = "Wird gesendet …";
+      fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(new FormData(contactForm)).toString()
+      }).then(function (r) {
+        if (!r.ok) throw new Error("send");
+        contactForm.reset();
+        formOk.classList.add("is-visible");
+        btn.textContent = btnText; btn.disabled = false;
+      }).catch(function () {
+        formError.textContent = "Senden hat gerade nicht geklappt. Bitte versuchen Sie es noch einmal oder schreiben Sie direkt an ai2fireprotection@gmail.com.";
+        formError.classList.add("is-visible");
+        btn.textContent = btnText; btn.disabled = false;
+      });
     });
   }
 
