@@ -85,6 +85,7 @@
 
         <h2>5. No Cookies, No Tracking</h2>
         <p>This website does not use cookies or any analytics or tracking services (e.g. Google Analytics). No user profiles are created.</p>
+        <p>On your first visit, a short notice tells you this. When you close it with “Got it”, your browser remembers that in its local storage (localStorage, entry “ew_cookie_auswahl”, at most 12 months) so the notice does not appear on every visit. This information never leaves your device and is strictly necessary (Section 25 (2) No. 2 TDDDG).</p>
 
         <h2>6. Google Fonts (Self-Hosted)</h2>
         <p>This website uses "Google Fonts" for a consistent display of typefaces. The font files have been self-hosted on our own server — <strong>no connection is made to Google's servers</strong> and no data is transmitted to Google.</p>
@@ -144,5 +145,7 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 </script>
+<script>window.CookieHinweis = { datenschutz: "/datenschutz.html", datenschutzEn: "/en/privacy-policy.html", farbe: "#17130f" };</script>
+<script src="/cookie-hinweis.js" defer></script>
 </body>
 </html>

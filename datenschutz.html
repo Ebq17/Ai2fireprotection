@@ -83,6 +83,7 @@
 
         <h2>5. Keine Cookies, kein Tracking</h2>
         <p>Diese Website setzt keine Cookies und keine Analyse- oder Tracking-Dienste (z. B. Google Analytics) ein. Es findet keine Erstellung von Nutzerprofilen statt.</p>
+        <p>Beim ersten Besuch weist ein kleiner Hinweis darauf hin. Wenn Sie ihn mit „Verstanden“ schließen, merkt sich Ihr Browser das im lokalen Speicher (localStorage, Eintrag „ew_cookie_auswahl“, höchstens 12 Monate), damit der Hinweis nicht bei jedem Aufruf erneut erscheint. Diese Information verlässt Ihr Gerät nicht und ist unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
 
         <h2>6. Google Fonts (lokal eingebunden)</h2>
         <p>Diese Website nutzt zur einheitlichen Darstellung von Schriftarten „Google Fonts". Die Schriftdateien wurden lokal auf unserem eigenen Server eingebunden — es findet <strong>keine Verbindung zu Servern von Google</strong> statt und es werden dabei keine Daten an Google übertragen.</p>
@@ -142,5 +143,7 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 </script>
+<script>window.CookieHinweis = { datenschutz: "/datenschutz.html", datenschutzEn: "/en/privacy-policy.html", farbe: "#17130f" };</script>
+<script src="/cookie-hinweis.js" defer></script>
 </body>
 </html>
